@@ -10,18 +10,6 @@ competition Competition;
 
 //Config and autons
 
-void imu_calibration(){
-  Brain.Screen.clearScreen();
-  Brain.Screen.setCursor(1,1);
-  Brain.Screen.print("Calibrating IMU, please wait.");
-  chassis.Gyro.calibrate();
-  while(chassis.Gyro.isCalibrating()){
-    task::sleep(10);
-  }
-  Brain.Screen.clearScreen();
-  Brain.Screen.setCursor(1,1);
-  Brain.Screen.print("IMU Calibrated.");
-}
 int current_auton_selection = 0;
 bool auto_started = false;
 
@@ -33,8 +21,7 @@ bool auto_started = false;
  */
 
 void pre_auton(void) {
-  // imu_calibration();
-  lift.lift_zero();
+  vexcodeInit();
   default_constants();
   while(!auto_started){
     Brain.Screen.clearScreen();
@@ -80,6 +67,19 @@ void pre_auton(void) {
   }
 }
 
+void toggleWrist(){
+  static bool initialized = false;
+  static bool flipped = false;
+
+  if (!initialized) {
+    flipper.setStopping(hold);
+    flipper.setTimeout(1.5, seconds);
+    flipper.setVelocity(60, percent);
+    initialized = true;
+  }
+  flipper = !flipped;
+  flipper.spinToPosition(flipped? 180: 0, degrees, false);
+}
 /**
  * Auton function, which runs the selected auton. Case 0 is the default,
  * and will run in the brain screen goes untouched during preauton. Replace
@@ -156,10 +156,9 @@ void usercontrol(void) {
     //or chassis.control_holonomic(); for holo drive.
     bool claw_state = Controller.ButtonL1.pressing();
     ClawSolenoid.set(claw_state);
-    bool flipper_state = Controller.ButtonL2.pressing();
-    flipper.spinFor(flipper_state? directionType::fwd : directionType::rev, 180, rotationUnits::deg, false);
+    Controller.ButtonL2.pressed(toggleWrist);
     
-    lift.control_lift(12, 6);
+    lift.control_lift();
     arcade();
 
     wait(20, msec); // Sleep the task for a short amount of time to

@@ -86,10 +86,10 @@ PORT5,
 
 //FOR HOLONOMIC DRIVES ONLY: Input your drive motors by position. This is only necessary for holonomic drives, otherwise this section can be left alone.
 //LF:      //RF:    
--PORT1,     -PORT2,
+PORT1,     -PORT2,
 
 //LB:      //RB: 
--PORT3,     -PORT4,
+PORT3,     -PORT4,
 
 //If you are using position tracking, this is the Forward Tracker port (the tracker which runs parallel to the direction of the chassis).
 //If this is a rotation sensor, enter it in "PORT1" format, inputting the port below.
@@ -117,3 +117,23 @@ PORT5,
 
 Lift lift(LiftLeft, LiftRight, 1);
 #pragma endregion
+
+void calibrateIMU(){
+  if (!chassis.Gyro.installed()) return;
+  chassis.Gyro.calibrate();
+  while(chassis.Gyro.isCalibrating()){
+    task::sleep(10);
+  }
+}
+
+void liftSetup() {
+  lift.set_lift_constants(12, 6, 0, 0 , 0, 0);
+  lift.set_lift_exit_conditions(0, 0, 0);
+  lift.set_heights(10, 30, 40);
+  lift.lift_zero();
+}
+
+void vexcodeInit(void) {
+  calibrateIMU();
+  liftSetup();
+}

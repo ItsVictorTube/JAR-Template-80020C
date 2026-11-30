@@ -31,7 +31,9 @@ void Lift::lift_zero(){
   controller(primary).rumble("-");
 }
 
-void Lift::set_lift_constants(float lift_kp, float lift_ki, float lift_kd, float lift_starti){
+void Lift::set_lift_constants(float lift_max_voltage, float lift_down_max_voltage, float lift_kp, float lift_ki, float lift_kd, float lift_starti){
+  this->lift_max_voltage = lift_max_voltage;
+  this->lift_down_max_voltage = lift_down_max_voltage;
   this->lift_kp = lift_kp;
   this->lift_ki = lift_ki;
   this->lift_kd = lift_kd;
@@ -76,7 +78,7 @@ void Lift::rise_to_height(float height, float lift_max_voltage, float lift_settl
   Lift::lift_stop(vex::brakeType::hold);
 }
 
-void Lift::control_lift(float lift_max_voltage, float lift_down_max_voltage){
+void Lift::control_lift(){
   if (controller(primary).ButtonR1.pressing()){
     Lift::lift_with_voltage(lift_max_voltage);
   } else if (controller(primary).ButtonR2.pressing()){

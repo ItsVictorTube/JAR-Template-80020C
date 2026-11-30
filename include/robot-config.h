@@ -21,3 +21,6 @@ extern motor_group LeftDrive;
 extern motor_group RightDrive;
 
 extern digital_out ClawSolenoid;
+
+void liftSetup();
+void vexcodeInit(void);
