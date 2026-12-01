@@ -115,6 +115,20 @@ void tank_odom_test(){
   chassis.turn_to_angle(0);
 }
 
+/**
+ * Drives in a square while making a full turn in the process. Should
+ * end where it started.
+ */
+
+void holonomic_odom_test(){
+  odom_constants();
+  chassis.set_coordinates(0, 0, 0);
+  chassis.holonomic_drive_to_pose(0, 18, 90);
+  chassis.holonomic_drive_to_pose(18, 0, 180);
+  chassis.holonomic_drive_to_pose(0, 18, 270);
+  chassis.holonomic_drive_to_pose(0, 0, 0);
+}
+
 void left_override() {
   odom_constants();
   chassis.set_coordinates(-63.25, 0, 90);
