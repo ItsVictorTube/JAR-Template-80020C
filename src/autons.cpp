@@ -17,9 +17,9 @@ void default_constants(){
   chassis.set_swing_constants(12, .3, .001, 2, 15);
 
   // Each exit condition set is in the form of (settle_error, settle_time, timeout).
-  chassis.set_drive_exit_conditions(1.5, 300, 5000);
-  chassis.set_turn_exit_conditions(1, 300, 3000);
-  chassis.set_swing_exit_conditions(1, 300, 3000);
+  chassis.set_drive_exit_conditions(1.5, 300, 2500);
+  chassis.set_turn_exit_conditions(1, 300, 1500);
+  chassis.set_swing_exit_conditions(1, 300, 1200);
 }
 
 /**
@@ -115,16 +115,13 @@ void tank_odom_test(){
   chassis.turn_to_angle(0);
 }
 
-/**
- * Drives in a square while making a full turn in the process. Should
- * end where it started.
- */
-
-void holonomic_odom_test(){
+void left_override() {
   odom_constants();
-  chassis.set_coordinates(0, 0, 0);
-  chassis.holonomic_drive_to_pose(0, 18, 90);
-  chassis.holonomic_drive_to_pose(18, 0, 180);
-  chassis.holonomic_drive_to_pose(0, 18, 270);
-  chassis.holonomic_drive_to_pose(0, 0, 0);
+  chassis.set_coordinates(-63.25, 0, 90);
+  chassis.drive_to_point(-48, 0);
+  chassis.turn_to_angle(180);
+  chassis.drive_to_point(-48, -24);
+  chassis.left_swing_to_angle(45);
+  chassis.drive_to_pose(-24, 0, 45);
+
 }

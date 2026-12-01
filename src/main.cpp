@@ -111,9 +111,6 @@ void autonomous(void) {
     case 6:
       tank_odom_test();
       break;
-    case 7:
-      holonomic_odom_test();
-      break;
  }
 }
 

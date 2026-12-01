@@ -58,9 +58,9 @@ void Odom::update_position(float ForwardTracker_position, float SidewaysTracker_
   float Sideways_delta = SidewaysTracker_position-this->SideWaysTracker_position;
   this->ForwardTracker_position=ForwardTracker_position;
   this->SideWaysTracker_position=SidewaysTracker_position;
-  float orientation_rad = to_rad(orientation_deg);
+  float prev_orientation_deg = this->orientation_deg;
   float prev_orientation_rad = to_rad(this->orientation_deg);
-  float orientation_delta_rad = to_rad(reduce_negative_180_to_180(orientation_deg-this->orientation_deg));
+  float orientation_delta_rad = to_rad(reduce_negative_180_to_180(orientation_deg-prev_orientation_deg));
   this->orientation_deg=orientation_deg;
 
   float local_X_position;
