@@ -118,10 +118,30 @@ void tank_odom_test(){
 void left_override() {
   odom_constants();
   chassis.set_coordinates(-63.25, 0, 90);
+  chassis.drive_to_point(-48,-24);
+  chassis.drive_distance(-12);
+  chassis.drive_to_point(-31.6,-19.6);
+  chassis.turn_to_point(-48, -24);
+  chassis.drive_to_point(-48, -24);
+  chassis.drive_distance(-24);
+  chassis.turn_to_point(-48, -48);
+  chassis.drive_to_point(-41.8, -41.8);
+  chassis.turn_to_point(-48, -24);
+  chassis.drive_to_point(-48, -24);
+}
+
+void right_override() {
+  odom_constants();
+  chassis.set_coordinates(63.25, 0, 90);
+  chassis.drive_to_point(-48, 0);
+  chassis.turn_to_angle(0);
+  chassis.drive_to_point(-48, -24);
+}
+
+void skills_override() {
+  odom_constants();
+  chassis.set_coordinates(0, 0, 90);
   chassis.drive_to_point(-48, 0);
   chassis.turn_to_angle(180);
   chassis.drive_to_point(-48, -24);
-  chassis.left_swing_to_angle(45);
-  chassis.drive_to_pose(-24, 0, 45);
-
 }
