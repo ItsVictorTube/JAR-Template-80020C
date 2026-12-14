@@ -67,19 +67,6 @@ void pre_auton(void) {
   }
 }
 
-void toggleWrist(){
-  static bool initialized = false;
-  static bool flipped = false;
-
-  if (!initialized) {
-    flipper.setStopping(hold);
-    flipper.setTimeout(1.5, seconds);
-    flipper.setVelocity(60, percent);
-    initialized = true;
-  }
-  flipper = !flipped;
-  flipper.spinToPosition(flipped? 180: 0, degrees, false);
-}
 /**
  * Auton function, which runs the selected auton. Case 0 is the default,
  * and will run in the brain screen goes untouched during preauton. Replace
@@ -153,7 +140,7 @@ void usercontrol(void) {
     //or chassis.control_holonomic(); for holo drive.
     bool claw_state = Controller.ButtonL1.pressing();
     ClawSolenoid.set(claw_state);
-    Controller.ButtonL2.pressed(toggleWrist);
+    
     
     lift.control_lift();
     arcade();

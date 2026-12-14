@@ -1,10 +1,17 @@
 #include "vex.h"
 
-Lift::Lift(motor LiftL, motor LiftR, int LiftBumper_Port) : 
+Lift::Lift(motor LiftL, motor LiftR, int LiftBumper_Port, float barrel_diameter, float num_of_moving_stages, float lift_gear_ratio) : 
   LiftL(LiftL), 
   LiftR(LiftR), 
   LiftBumper(LiftPort.Port[to_port(LiftBumper_Port)])
-{}
+{
+  lift_in_to_deg_ratio = (barrel_diameter * M_PI) / 360.0 * num_of_moving_stages * lift_gear_ratio;
+}
+
+float Lift::get_lift_position_in(){
+  float average_position = (LiftL.position(deg)+LiftR.position(deg))/2.0;
+  return(average_position * lift_in_to_deg_ratio);
+}
 
 void Lift::lift_with_voltage(float voltage){
   LiftL.spin(directionType::fwd, voltage, voltageUnits::volt);
@@ -18,7 +25,7 @@ void Lift::lift_stop(vex::brakeType mode){
 
 void Lift::lift_zero(){
   int timer = 0;
-  if(!LiftBumper.pressing() && timer < 1500){
+  while (!LiftBumper.pressing() && timer < 1500) {
     lift_with_voltage(-3.5);
     task::sleep(10);
     timer += 10;
@@ -66,9 +73,9 @@ void Lift::rise_to_height(float height, float lift_max_voltage, float lift_settl
 
 void Lift::rise_to_height(float height, float lift_max_voltage, float lift_settle_error, float lift_settle_time, float lift_timeout, float lift_kp, float lift_ki, float lift_kd, float lift_starti){
   PID liftPID(height, lift_kp, lift_ki, lift_kd, lift_starti, lift_settle_error, lift_settle_time, lift_timeout);
-  float average_position = (LiftL.position(deg)+LiftR.position(deg))/2.0;
+  float average_position = get_lift_position_in();
   while (liftPID.is_settled() == false){
-    average_position = (LiftL.position(deg)+LiftR.position(deg))/2.0;
+    average_position = get_lift_position_in();
     float lift_error = height - average_position;
     float lift_output = liftPID.compute(lift_error);
     lift_output = clamp(lift_output, -lift_max_voltage, lift_max_voltage);

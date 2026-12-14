@@ -3,6 +3,7 @@
 
 class Lift {
   private:
+    float lift_in_to_deg_ratio;
     float low_height;
     float mid_height;
     float high_height;
@@ -23,7 +24,8 @@ class Lift {
     float lift_settle_time;
     float lift_timeout;
 
-    Lift(motor LiftL, motor LiftR, int LiftBumper_Port);
+    Lift(motor LiftL, motor LiftR, int LiftBumper_Port, float barrel_diameter, float num_of_moving_stages, float lift_gear_ratio = 1.0);
+    float get_lift_position_in();
     void lift_with_voltage(float voltage);
     void lift_stop(vex::brakeType mode);
     void lift_zero();

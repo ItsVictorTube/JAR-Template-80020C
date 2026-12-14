@@ -17,7 +17,7 @@ motor LeftBack(PORT11, ratio18_1, true);
 motor RightFront(PORT13, ratio18_1, false);
 motor RightBack(PORT1, ratio18_1, false);
 
-motor flipper(PORT12, ratio18_1, false);
+motor Toggle(PORT12, ratio18_1, false);
 motor LiftRight(PORT6, ratio18_1, false);
 motor LiftLeft(PORT5, ratio18_1, true);
 
@@ -115,7 +115,7 @@ PORT3,     -PORT4,
 
 );
 
-Lift lift(LiftLeft, LiftRight, 1);
+Lift lift(LiftLeft, LiftRight, 1, 2.0, 3.0);
 #pragma endregion
 
 void calibrateIMU(){
