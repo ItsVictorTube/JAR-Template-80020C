@@ -14,7 +14,7 @@ extern motor LeftBack;
 extern motor RightFront;
 extern motor RightBack;
 
-extern motor flipper;
+extern motor Toggle;
 extern motor LiftRight;
 extern motor LiftLeft;
 extern motor_group LeftDrive;

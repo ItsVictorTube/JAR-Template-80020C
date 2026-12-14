@@ -140,7 +140,10 @@ void usercontrol(void) {
     //or chassis.control_holonomic(); for holo drive.
     bool claw_state = Controller.ButtonL1.pressing();
     ClawSolenoid.set(claw_state);
-    
+
+    if (Controller.ButtonL2.pressing()) {
+      Toggle.spinFor(directionType::fwd, 180, rotationUnits::deg, 100, velocityUnits::rpm, false);
+    }
     
     lift.control_lift();
     arcade();
