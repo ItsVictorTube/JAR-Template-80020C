@@ -20,6 +20,11 @@ extern motor LiftLeft;
 extern motor_group LeftDrive;
 extern motor_group RightDrive;
 
+extern distance LeftDistance;
+extern distance RightDistance;
+extern distance FrontDistance;
+extern distance BackDistance;
+
 extern digital_out ClawSolenoid;
 
 void liftSetup();

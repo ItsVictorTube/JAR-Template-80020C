@@ -23,6 +23,10 @@ motor LiftLeft(PORT5, ratio18_1, true);
 
 motor_group LeftDrive(LeftFront, LeftBack);
 motor_group RightDrive(RightFront, RightBack);
+distance LeftDistance(PORT2);
+distance RightDistance(PORT3);
+distance FrontDistance(PORT4);
+distance BackDistance(PORT7);
 
 digital_out ClawSolenoid(Brain.ThreeWirePort.A);
 /*---------------------------------------------------------------------------*/

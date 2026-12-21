@@ -220,7 +220,7 @@ float clamp_min_voltage(float drive_output, float drive_min_voltage){
 }
 
 float turning_curve(float x) {
-  constexpr float k = M_PI / 4;
+  constexpr static float k = M_PI / 4;
   return M_SQRT2 * sin(k * sin(k * x));
 } 
 
@@ -231,6 +231,8 @@ float ease_in_out_cubic(float x) {
     return x > -0.5 ? 4 * x * x * x : pow(2 * x + 2, 3) / 2 - 1;
   }
 }
+
+
 
 float scale_input(float raw_input, float (*curve)(float)) {
   // Normalize the input to the range [-1, 1]
