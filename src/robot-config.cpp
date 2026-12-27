@@ -23,12 +23,36 @@ motor LiftLeft(PORT5, ratio18_1, true);
 
 motor_group LeftDrive(LeftFront, LeftBack);
 motor_group RightDrive(RightFront, RightBack);
+
 distance LeftDistance(PORT2);
 distance RightDistance(PORT3);
 distance FrontDistance(PORT4);
 distance BackDistance(PORT7);
 
 digital_out ClawSolenoid(Brain.ThreeWirePort.A);
+
+// Distance Reset setup
+// If you are not using all four distance sensors, just set the unused ones to 0
+// If you are not using distance resets these values will be ignored
+// Add your sensor offsets here (where the sensor's face is, relative to the robot's center)
+// If a sensor is dead-center but 6.5" forward relative to the robot's center:
+// double front_sensor_offsetX = 0.0; 
+// double front_sensor_offsetY = 6.5;
+// For the X offset, a negative value indicates that the sensor is located on the left side of the robot, while a positive value indicates that it is on the right side. 
+
+double front_sensor_offsetX = 0.0; 
+double front_sensor_offsetY = 0.0;
+
+double left_sensor_offsetX = 0.0; 
+double left_sensor_offsetY = 0.0;
+
+double right_sensor_offsetX = 0.0;
+double right_sensor_offsetY = 0.0;
+
+double back_sensor_offsetX = 0.0;
+double back_sensor_offsetY = 0.0;
+
+#pragma region JAR-Template Config
 /*---------------------------------------------------------------------------*/
 /*                             JAR-Template Config                           */
 /*                                                                           */
@@ -106,7 +130,7 @@ PORT3,     -PORT4,
 //Input Forward Tracker center distance (a positive distance corresponds to a tracker on the right side of the robot, negative is left.)
 //For a zero tracker tank drive with odom, put the positive distance from the center of the robot to the right side of the drive.
 //This distance is in inches:
-8.0,
+6.0,
 
 //Input the Sideways Tracker Port, following the same steps as the Forward Tracker Port:
 1,
@@ -118,6 +142,7 @@ PORT3,     -PORT4,
 5.5
 
 );
+#pragma endregion
 
 Lift lift(LiftLeft, LiftRight, 1, 2.0, 3.0);
 #pragma endregion
@@ -133,7 +158,6 @@ void calibrateIMU(){
 void liftSetup() {
   lift.set_lift_constants(12, 6, 0, 0 , 0, 0);
   lift.set_lift_exit_conditions(0, 0, 0);
-  lift.set_heights(10, 30, 40);
   lift.lift_zero();
 }
 

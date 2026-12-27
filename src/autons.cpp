@@ -132,7 +132,9 @@ void holonomic_odom_test(){
 void left_override() {
   odom_constants();
   chassis.set_coordinates(-63.25, 0, 90);
+  lift.rise_to_height(1);
   chassis.drive_to_point(-48,-24);
+  ClawSolenoid.set(true);
   chassis.drive_distance(-12);
   chassis.drive_to_point(-31.6,-19.6);
   chassis.turn_to_point(-48, -24);

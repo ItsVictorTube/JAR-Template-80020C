@@ -13,6 +13,10 @@ competition Competition;
 int current_auton_selection = 0;
 bool auto_started = false;
 
+void LoadPreload(){
+  ClawSolenoid.set(true);
+}
+
 /**
  * Function before autonomous. It prints the current auton number on the screen
  * and tapping the screen cycles the selected auton by 1. Add anything else you
@@ -59,7 +63,12 @@ void pre_auton(void) {
     }
     if(Brain.Screen.pressing()){
       while(Brain.Screen.pressing()) {}
-      current_auton_selection ++;
+
+      if (Brain.Screen.yPosition() < 140) {
+        LoadPreload();
+      } else{
+        current_auton_selection ++;
+      }
     } else if (current_auton_selection == 8){
       current_auton_selection = 0;
     }
@@ -115,7 +124,7 @@ void arcade(){
   float throttle = deadband(Controller.Axis3.position(), 5);
   float turn = deadband(Controller.Axis1.position(), 5);
 
-  float processed_throttle = scale_input(throttle, ease_in_out_cubic);
+  float processed_throttle = scale_input(throttle, unified_bi_directional_arctan, 0.5);
   float processed_turn = scale_input(turn, turning_curve);
 
   float left_voltage = to_volt(processed_throttle + processed_turn);
@@ -125,6 +134,9 @@ void arcade(){
 }
 
 void usercontrol(void) {
+  bool claw_state = false;
+  bool last_L1 = false;
+  Toggle.setStopping(hold);
   // User control code here, inside the loop
   while (1) {
     // This is the main execution loop for the user control program.
@@ -138,11 +150,17 @@ void usercontrol(void) {
 
     //Replace this line with chassis.control_tank(); for tank drive 
     //or chassis.control_holonomic(); for holo drive.
-    bool claw_state = Controller.ButtonL1.pressing();
-    ClawSolenoid.set(claw_state);
+    bool current_L1 = Controller.ButtonL1.pressing();
+    if(current_L1 && !last_L1){
+      claw_state = !claw_state;
+      ClawSolenoid.set(claw_state);
+    }
+    last_L1 = current_L1;
 
     if (Controller.ButtonL2.pressing()) {
-      Toggle.spinFor(directionType::fwd, 180, rotationUnits::deg, 100, velocityUnits::rpm, false);
+      Toggle.spin(fwd, 12, voltageUnits::volt);
+    } else {
+      Toggle.stop(hold);
     }
     
     lift.control_lift();

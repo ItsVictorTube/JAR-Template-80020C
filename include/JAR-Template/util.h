@@ -31,4 +31,8 @@ float turning_curve(float x);
 
 float ease_in_out_cubic(float x);
 
+float unified_bi_directional_arctan(float x, float t);
+
 float scale_input(float raw_input, float (*curve)(float));
+
+float scale_input(float raw_input, float (*curve)(float, float), float t = 0.5);

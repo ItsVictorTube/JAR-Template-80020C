@@ -53,12 +53,6 @@ void Lift::set_lift_exit_conditions(float lift_settle_error, float lift_settle_t
   this->lift_timeout = lift_timeout;
 }
 
-void Lift::set_heights(float low_height, float mid_height, float high_height){
-  this->low_height = low_height;
-  this->mid_height = mid_height;
-  this->high_height = high_height;
-}
-
 void Lift::rise_to_height(float height){
   Lift::rise_to_height(height, lift_max_voltage, lift_settle_error, lift_settle_time, lift_timeout, lift_kp, lift_ki, lift_kd, lift_starti);
 }

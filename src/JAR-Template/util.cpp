@@ -232,15 +232,22 @@ float ease_in_out_cubic(float x) {
   }
 }
 
-
+float unified_bi_directional_arctan(float x, float t) {
+  const float a = 1 + 3.6 * t;
+  const float k = (3.6 * t) / atan(1.1);
+  return a * x - k * atan(1.1 * x);
+}
 
 float scale_input(float raw_input, float (*curve)(float)) {
-  // Normalize the input to the range [-1, 1]
   float normalized = raw_input / 100.0;
-
-  // Apply the curve function if provided, otherwise use the normalized value
   float curved = (curve != nullptr) ? curve(normalized) : normalized;
-
-  // Scale back to the range [-100, 100]
-  return curved * 100;
+  return curved * 100.0;
 }
+
+float scale_input(float raw_input, float (*curve)(float, float), float t) {
+  float normalized = raw_input / 100.0;
+  float curved = (curve != nullptr) ? curve(normalized, t) : normalized;
+  return curved * 100.0;
+}
+
+

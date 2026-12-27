@@ -23,7 +23,8 @@
 #include "JAR-Template/drive.h"
 #include "JAR-Template/util.h"
 #include "JAR-Template/PID.h"
-#include "lift.h"
+#include "Dabotics-Template/lift.h"
+#include "Dabotics-Template/distanceReset.h"
 #include "autons.h"
 
 #define waitUntil(condition)                                                   \
