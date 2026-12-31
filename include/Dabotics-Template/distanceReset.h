@@ -2,32 +2,35 @@
 #include "vex.h"
 
 class DistanceReset {
-  private:
-    float front_sensor_offsetX;
-    float front_sensor_offsetY;
+private:
+    Drive& chassis;
+    float field_half_size;
 
-    float left_sensor_offsetX;
-    float left_sensor_offsetY;
+    float front_offset_x;
+    float front_offset_y;
+    float left_offset_x;
+    float left_offset_y;
+    float right_offset_x;
+    float right_offset_y;
+    float back_offset_x;
+    float back_offset_y;
 
-    float right_sensor_offsetX;
-    float right_sensor_offsetY;
+public:
+    vex::distance left;
+    vex::distance right;
+    vex::distance front;
+    vex::distance back;
 
-    float back_sensor_offsetX;
-    float back_sensor_offsetY;
-  public:
-    vex::distance LeftDistance;
-    vex::distance RightDistance;
-    vex::distance FrontDistance;
-    vex::distance BackDistance;
+    DistanceReset(Drive& chassis, bool metal_field = false, int LeftDistancePort, int RightDistancePort, int FrontDistancePort, int BackDistancePort);
 
-    DistanceReset(int LeftDistancePort, int RightDistancePort, int FrontDistancePort, int BackDistancePort);
-    void set_right_sensor_offset(float right_sensor_offsetX, float right_sensor_offsetY);
-    void set_left_sensor_offset(float left_sensor_offsetX, float left_sensor_offsetY);
-    void set_front_sensor_offset(float front_sensor_offsetX, float front_sensor_offsetY);
-    void set_back_sensor_offset(float back_sensor_offsetX, float back_sensor_offsetY);
+    void set_left_offset(float x, float y);
+    void set_right_offset(float x, float y);
+    void set_front_offset(float x, float y);
+    void set_back_offset(float x, float y);
 
-    void localToGlobal(float local_X_position, float local_Y_position, float orientation_rad, float& X_position, float& Y_position);
-    float beamToWall(float sensor_x, float sensor_y, float beam_x, float beam_y, float field_half_size, bool& hits_x_wall, float& other_wall_gap);
-
-    void reset_position(float &robot_X, float &robot_Y, float &robot_angle);
-};
+    int auto_reset();
+    int distanceResetPosition(float robot_x, float robot_y, float heading_deg, float s_x, float s_y, float sensor_angle_offset,
+                               float reading_in, float field_half_size, float max_angle_deg, float corner_margin, float& new_pos);
+    void localToGlobal(float local_x, float local_y, float orientation_rad, float& x, float& y);
+    float beamToWall(float sensor_x, float sensor_y, float beam_x, float beam_y, float field_half_size, bool& hits_x_wall, float& other_wall_gap);   
+};   

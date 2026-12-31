@@ -28,6 +28,8 @@ void pre_auton(void) {
   vexcodeInit();
   default_constants();
   while(!auto_started){
+    // SWWight::logic_runner();
+    // SWWight::render_runner();
     Brain.Screen.clearScreen();
     Brain.Screen.printAt(5, 20, "JAR Template v1.2.0");
     Brain.Screen.printAt(5, 40, "Battery Percentage:");
@@ -64,7 +66,7 @@ void pre_auton(void) {
     if(Brain.Screen.pressing()){
       while(Brain.Screen.pressing()) {}
 
-      if (Brain.Screen.yPosition() < 140) {
+      if (Brain.Screen.yPosition() > 141) {
         LoadPreload();
       } else{
         current_auton_selection ++;

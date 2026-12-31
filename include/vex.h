@@ -14,6 +14,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <algorithm>
+#include <array>
 
 #include "v5.h"
 #include "v5_vcs.h"
@@ -25,6 +26,7 @@
 #include "JAR-Template/PID.h"
 #include "Dabotics-Template/lift.h"
 #include "Dabotics-Template/distanceReset.h"
+#include "SWWight/SWWight.h"
 #include "autons.h"
 
 #define waitUntil(condition)                                                   \
