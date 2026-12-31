@@ -24,33 +24,7 @@ motor LiftLeft(PORT5, ratio18_1, true);
 motor_group LeftDrive(LeftFront, LeftBack);
 motor_group RightDrive(RightFront, RightBack);
 
-distance LeftDistance(PORT2);
-distance RightDistance(PORT3);
-distance FrontDistance(PORT4);
-distance BackDistance(PORT7);
-
 digital_out ClawSolenoid(Brain.ThreeWirePort.A);
-
-// Distance Reset setup
-// If you are not using all four distance sensors, just set the unused ones to 0
-// If you are not using distance resets these values will be ignored
-// Add your sensor offsets here (where the sensor's face is, relative to the robot's center)
-// If a sensor is dead-center but 6.5" forward relative to the robot's center:
-// double front_sensor_offsetX = 0.0; 
-// double front_sensor_offsetY = 6.5;
-// For the X offset, a negative value indicates that the sensor is located on the left side of the robot, while a positive value indicates that it is on the right side. 
-
-double front_sensor_offsetX = 0.0; 
-double front_sensor_offsetY = 0.0;
-
-double left_sensor_offsetX = 0.0; 
-double left_sensor_offsetY = 0.0;
-
-double right_sensor_offsetX = 0.0;
-double right_sensor_offsetY = 0.0;
-
-double back_sensor_offsetX = 0.0;
-double back_sensor_offsetY = 0.0;
 
 #pragma region JAR-Template Config
 /*---------------------------------------------------------------------------*/
@@ -145,6 +119,7 @@ PORT3,     -PORT4,
 #pragma endregion
 
 Lift lift(LiftLeft, LiftRight, 1, 2.0, 3.0);
+DistanceReset distanceReset(chassis, false, 4, 3, 2, 1);
 #pragma endregion
 
 void calibrateIMU(){

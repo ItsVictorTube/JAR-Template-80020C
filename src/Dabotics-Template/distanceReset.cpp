@@ -46,32 +46,24 @@ int DistanceReset::auto_reset() {
   int best_axis = 0;
   float best_new_position = 0;
 
-  vex::distance* sensors[4] = {&front, &right, &back, &left};
-  
-  float offsets[4][2] = {
-      {front_offset_x, front_offset_y},
-      {right_offset_x, right_offset_y},
-      {back_offset_x,  back_offset_y},
-      {left_offset_x,  left_offset_y}
+  SensorConfig config[4] = {
+    {front, front_offset_x, front_offset_y, 0},
+    {right, right_offset_x, right_offset_y, 90},
+    {back, back_offset_x, back_offset_y, 180},
+    {left, left_offset_x, left_offset_y, 270}
   };
-  float mount_angles[4] = {0, 90, 180, 270};
-
-  constexpr float MAX_ANGLE_DEG = 20.0f;
-  constexpr float CORNER_MARGIN = 15.0f;
-  constexpr float MAX_CORRECTION = 6.0f;
-  constexpr float MAX_SENSOR_RANGE = 78.0f;
 
   for (int i = 0; i < 4; i++) {
-    float reading_in = sensors[i]->objectDistance(vex::distanceUnits::in);
+    float reading_in = config[i].sensor.objectDistance(vex::distanceUnits::in);
     if (reading_in <= 0 || reading_in > MAX_SENSOR_RANGE) continue;
 
     float computed_position = 0;
     int result = distanceResetPosition(
-        robot_x, robot_y, heading_deg,
-        offsets[i][0], offsets[i][1], mount_angles[i],
-        reading_in, field_half_size,
-        MAX_ANGLE_DEG, CORNER_MARGIN,
-        computed_position
+      robot_x, robot_y, heading_deg, 
+      config[i].offset_x, config[i].offset_y, config[i].mount_angle, 
+      reading_in, field_half_size, 
+      MAX_ANGLE_DEG, CORNER_MARGIN, 
+      computed_position
     );
 
     if (result == 0) continue;
@@ -86,15 +78,14 @@ int DistanceReset::auto_reset() {
       best_new_position = computed_position;
     }
   }
-  // if the best axis is 1, set the chassis X position to the best new position
-  // if the best axis is 2, set the chassis Y position to the best new position
+
   if (best_axis == 1)
     chassis.set_coordinates(best_new_position, robot_y, heading_deg);
   else if (best_axis == 2)
     chassis.set_coordinates(robot_x, best_new_position, heading_deg);
 
   return best_axis;
-}    
+}  
 
 /*
  * distanceResetPosition
